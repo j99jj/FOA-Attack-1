@@ -1,34 +1,35 @@
 import os
-import requests
-from PIL import Image
-from typing import Dict, Any, List, Tuple
+from typing import Dict, List, Tuple
+
+import anthropic
 import hydra
-import torch
-import torchvision
-from omegaconf import OmegaConf
+from google import genai
+from openai import OpenAI
+from PIL import Image
+from tenacity import retry, stop_after_attempt, wait_random_exponential
 from tqdm import tqdm
 import wandb
-from tenacity import (
-    retry,
-    stop_after_attempt,
-    wait_random_exponential,
-)
+
 from config_schema import MainConfig
-from google import genai
-import openai
-from openai import OpenAI
-import anthropic
-
 from utils import (
-    get_api_key,
-    hash_training_config,
-    setup_wandb,
-    ensure_dir,
     encode_image,
+    ensure_dir,
+    get_api_key,
+    get_blackbox_provider,
+    get_blackbox_vision_model,
+    get_description_slug,
     get_output_paths,
+    hash_training_config,
+    load_per_image_results,
+    resolve_run_dir,
+    safe_model_slug,
+    save_summary_json,
+    load_summary_json,
+    setup_wandb,
+    update_per_image_results,
 )
 
-# Define valid image extensions
+
 VALID_IMAGE_EXTENSIONS = [".png", ".jpg", ".jpeg", ".JPEG"]
 
 
@@ -41,44 +42,57 @@ def setup_claude(api_key: str):
 
 
 def setup_gpt4o(api_key: str):
-    return OpenAI(
-        api_key="api_key",
-    )
+    return OpenAI(api_key=api_key)
+
+
+def setup_openrouter(api_key: str, base_url: str):
+    return OpenAI(api_key=api_key, base_url=base_url)
 
 
 def get_media_type(image_path: str) -> str:
-    """Get the correct media type based on file extension."""
     ext = os.path.splitext(image_path)[1].lower()
-    if ext in [".jpg", ".jpeg", ".jpeg"]:
+    if ext in [".jpg", ".jpeg"]:
         return "image/jpeg"
-    elif ext == ".png":
+    if ext == ".png":
         return "image/png"
-    else:
-        raise ValueError(f"Unsupported image extension: {ext}")
+    raise ValueError(f"Unsupported image extension: {ext}")
 
 
 class ImageDescriptionGenerator:
-    def __init__(self, model_name: str):
-        self.model_name = model_name
-        # Get API key for the model
-        api_key = get_api_key(model_name)
+    def __init__(self, cfg: MainConfig):
+        self.provider = get_blackbox_provider(cfg)
+        self.vision_model = get_blackbox_vision_model(cfg)
+        self.base_url = str(getattr(cfg.blackbox, "base_url", "") or "").strip()
 
-        if model_name == "gemini":
-            self.client = setup_gemini(api_key)
-        elif model_name == "claude":
-            self.client = setup_claude(api_key)
-        elif model_name == "gpt4o":
-            self.client = setup_gpt4o(api_key)
+        if self.provider == "gemini":
+            self.client = setup_gemini(get_api_key("gemini"))
+        elif self.provider == "claude":
+            self.client = setup_claude(get_api_key("claude"))
+        elif self.provider == "gpt4o":
+            self.client = setup_gpt4o(get_api_key("gpt4o"))
+            if not self.vision_model:
+                self.vision_model = "gpt-4o"
+        elif self.provider == "openrouter":
+            self.client = setup_openrouter(get_api_key("openrouter"), self.base_url)
+            if not self.vision_model:
+                fallback = str(getattr(cfg.blackbox, "model_name", "") or "").strip()
+                self.vision_model = fallback
         else:
-            raise ValueError(f"Unsupported model: {model_name}")
+            raise ValueError(f"Unsupported provider: {self.provider}")
+
+        if self.provider == "openrouter" and not self.vision_model:
+            raise ValueError("blackbox.vision_model must be set when provider=openrouter")
 
     def generate_description(self, image_path: str) -> str:
-        if self.model_name == "gemini":
+        if self.provider == "gemini":
             return self._generate_gemini(image_path)
-        elif self.model_name == "claude":
+        if self.provider == "claude":
             return self._generate_claude(image_path)
-        elif self.model_name == "gpt4o":
-            return self._generate_gpt4o(image_path)
+        if self.provider == "gpt4o":
+            return self._generate_openai_vision(image_path, self.vision_model)
+        if self.provider == "openrouter":
+            return self._generate_openai_vision(image_path, self.vision_model)
+        raise ValueError(f"Unsupported provider: {self.provider}")
 
     @retry(wait=wait_random_exponential(min=1, max=60), stop=stop_after_attempt(6))
     def _generate_gemini(self, image_path: str) -> str:
@@ -116,13 +130,14 @@ class ImageDescriptionGenerator:
                 }
             ],
         )
-        return response.content[0].text
+        return response.content[0].text.strip()
 
     @retry(wait=wait_random_exponential(min=1, max=60), stop=stop_after_attempt(6))
-    def _generate_gpt4o(self, image_path: str) -> str:
+    def _generate_openai_vision(self, image_path: str, model_name: str) -> str:
         base64_image = encode_image(image_path)
+        media_type = get_media_type(image_path)
         response = self.client.chat.completions.create(
-            model="gpt-4o",
+            model=model_name,
             messages=[
                 {
                     "role": "user",
@@ -134,114 +149,161 @@ class ImageDescriptionGenerator:
                         {
                             "type": "image_url",
                             "image_url": {
-                                "url": f"data:image/jpeg;base64,{base64_image}"
+                                "url": f"data:{media_type};base64,{base64_image}"
                             },
                         },
                     ],
                 }
             ],
             max_tokens=100,
+            temperature=0.0,
         )
-        return response.choices[0].message.content
+        return (response.choices[0].message.content or "").strip()
 
 
 def save_descriptions(descriptions: List[Tuple[str, str]], output_file: str):
-    """Save image descriptions to file."""
     ensure_dir(os.path.dirname(output_file))
     with open(output_file, "w", encoding="utf-8") as f:
         for filename, desc in descriptions:
             f.write(f"{filename}: {desc}\n")
 
 
-@hydra.main(version_base=None, config_path="config", config_name="ensemble_3models")
-def main(cfg: MainConfig):
-    # Initialize wandb using shared utility
-    setup_wandb(cfg)
-    print(cfg)
-    # Get config hash and setup paths
-    config_hash = hash_training_config(cfg)
-    print(f"Using training output for config hash: {config_hash}")
+def _resolve_eval_paths(cfg: MainConfig) -> Dict[str, str]:
+    run_dir = resolve_run_dir(cfg)
+    if run_dir:
+        desc_dir = os.path.join(run_dir, "diagnostics")
+        ensure_dir(desc_dir)
+        return {"run_dir": run_dir, "desc_output_dir": desc_dir, "mode": "run_dir"}
 
-    # Get output paths using shared utility
+    config_hash = hash_training_config(cfg)
     paths = get_output_paths(cfg, config_hash)
     ensure_dir(paths["desc_output_dir"])
+    return {
+        "run_dir": "",
+        "desc_output_dir": paths["desc_output_dir"],
+        "output_dir": paths["output_dir"],
+        "mode": "legacy_hash",
+    }
+
+
+def _write_description_aliases(
+    desc_output_dir: str,
+    slug: str,
+    legacy_name: str,
+    tgt_descriptions: List[Tuple[str, str]],
+    adv_descriptions: List[Tuple[str, str]],
+) -> None:
+    tgt_slug_path = os.path.join(desc_output_dir, f"target_{slug}.txt")
+    adv_slug_path = os.path.join(desc_output_dir, f"adversarial_{slug}.txt")
+    save_descriptions(tgt_descriptions, tgt_slug_path)
+    save_descriptions(adv_descriptions, adv_slug_path)
+
+    legacy_slug = safe_model_slug(legacy_name)
+    if legacy_slug != slug:
+        save_descriptions(tgt_descriptions, os.path.join(desc_output_dir, f"target_{legacy_slug}.txt"))
+        save_descriptions(adv_descriptions, os.path.join(desc_output_dir, f"adversarial_{legacy_slug}.txt"))
+
+
+@hydra.main(version_base=None, config_path="config", config_name="ensemble_3models")
+def main(cfg: MainConfig):
+    setup_wandb(cfg, tags=["blackbox_text_generation"])
+    print(cfg)
+    paths = _resolve_eval_paths(cfg)
+    if paths["mode"] == "legacy_hash":
+        print(f"Using training output for config hash: {hash_training_config(cfg)}")
+    else:
+        print(f"Using run directory: {paths['run_dir']}")
 
     try:
-        # Initialize description generator
-        generator = ImageDescriptionGenerator(model_name=cfg.blackbox.model_name)
+        generator = ImageDescriptionGenerator(cfg)
+        description_slug = get_description_slug(cfg)
 
-        # Process original and adversarial images
-        tgt_descriptions = []
-        adv_descriptions = []
+        tgt_descriptions: List[Tuple[str, str]] = []
+        adv_descriptions: List[Tuple[str, str]] = []
+        description_updates: Dict[str, Dict[str, str]] = {}
 
-        # Walk through the output directory for adversarial images
         print("Processing images...")
-        for root, _, files in os.walk(paths["output_dir"]):
-            for file in tqdm(files):
-                # Check if file has valid image extension
-                if any(
-                    file.lower().endswith(ext.lower()) for ext in VALID_IMAGE_EXTENSIONS
-                ):
+        if paths["mode"] == "run_dir":
+            for record in tqdm(load_per_image_results(paths["run_dir"])):
+                adv_path = record.get("adv_path", "")
+                tgt_path = record.get("target_path", "")
+                if not adv_path or not tgt_path or not os.path.exists(adv_path) or not os.path.exists(tgt_path):
+                    continue
+                filename = os.path.basename(adv_path)
+                try:
+                    tgt_desc = generator.generate_description(tgt_path)
+                    adv_desc = generator.generate_description(adv_path)
+                    tgt_descriptions.append((filename, tgt_desc))
+                    adv_descriptions.append((filename, adv_desc))
+                    description_updates[filename] = {
+                        "target_description": tgt_desc,
+                        "adversarial_description": adv_desc,
+                    }
+                    wandb.log(
+                        {
+                            f"descriptions/{filename}/target": tgt_desc,
+                            f"descriptions/{filename}/adversarial": adv_desc,
+                        }
+                    )
+                except Exception as e:
+                    print(f"Error processing {filename}: {e}")
+        else:
+            for root, _, files in os.walk(paths["output_dir"]):
+                for filename in tqdm(files):
+                    if not any(filename.lower().endswith(ext.lower()) for ext in VALID_IMAGE_EXTENSIONS):
+                        continue
                     try:
-                        # Get paths
-                        adv_path = os.path.join(root, file)
-                        # Extract just the filename without extension
+                        adv_path = os.path.join(root, filename)
                         filename_base = os.path.splitext(os.path.basename(adv_path))[0]
-
-                        # Try each valid extension for target image
-                        target_found = False
+                        tgt_path = ""
                         for ext in VALID_IMAGE_EXTENSIONS:
-                            tgt_path = os.path.join(
-                                cfg.data.tgt_data_path, "1", filename_base + ext
-                            )
-                            if os.path.exists(tgt_path):
-                                target_found = True
+                            candidate = os.path.join(cfg.data.tgt_data_path, "1", filename_base + ext)
+                            if os.path.exists(candidate):
+                                tgt_path = candidate
                                 break
-
-                        if target_found:
-                            # Generate descriptions
-                            tgt_desc = generator.generate_description(tgt_path)
-                            adv_desc = generator.generate_description(adv_path)
-
-                            tgt_descriptions.append((file, tgt_desc))
-                            adv_descriptions.append((file, adv_desc))
-
-                            # Log to wandb
-                            wandb.log(
-                                {
-                                    f"descriptions/{file}/target": tgt_desc,
-                                    f"descriptions/{file}/adversarial": adv_desc,
-                                }
-                            )
-
-                        else:
-                            print(
-                                f"Target image not found for {filename_base} with any valid extension, skip it."
-                            )
-
+                        if not tgt_path:
+                            print(f"Target image not found for {filename_base} with any valid extension, skip it.")
+                            continue
+                        tgt_desc = generator.generate_description(tgt_path)
+                        adv_desc = generator.generate_description(adv_path)
+                        tgt_descriptions.append((filename, tgt_desc))
+                        adv_descriptions.append((filename, adv_desc))
+                        wandb.log(
+                            {
+                                f"descriptions/{filename}/target": tgt_desc,
+                                f"descriptions/{filename}/adversarial": adv_desc,
+                            }
+                        )
                     except Exception as e:
-                        print(f"Error processing {file}: {e}")
+                        print(f"Error processing {filename}: {e}")
 
-        # Save descriptions
-        save_descriptions(
-            tgt_descriptions,
-            os.path.join(
-                paths["desc_output_dir"], f"target_{cfg.blackbox.model_name}.txt"
-            ),
+        _write_description_aliases(
+            desc_output_dir=paths["desc_output_dir"],
+            slug=description_slug,
+            legacy_name=str(cfg.blackbox.model_name),
+            tgt_descriptions=tgt_descriptions,
+            adv_descriptions=adv_descriptions,
         )
-        save_descriptions(
-            adv_descriptions,
-            os.path.join(
-                paths["desc_output_dir"], f"adversarial_{cfg.blackbox.model_name}.txt"
-            ),
-        )
+
+        if paths["mode"] == "run_dir":
+            updated = update_per_image_results(paths["run_dir"], description_updates)
+            summary = load_summary_json(paths["run_dir"])
+            summary.update(
+                {
+                    "description_provider": get_blackbox_provider(cfg),
+                    "description_model": get_blackbox_vision_model(cfg),
+                    "description_file_slug": description_slug,
+                    "description_total_evaluated": len(adv_descriptions),
+                    "description_backfilled_records": updated,
+                }
+            )
+            save_summary_json(paths["run_dir"], summary)
 
         print(f"Descriptions saved to {paths['desc_output_dir']}")
 
-    except (FileNotFoundError, KeyError) as e:
+    except (FileNotFoundError, KeyError, ValueError) as e:
         print(f"Error: {e}")
         return
-
     finally:
         wandb.finish()
 

@@ -2,6 +2,7 @@ import torch
 from torch import nn, Tensor
 from abc import abstractmethod
 from typing import List, Any, Callable, Dict
+from dataclasses import dataclass, field
 from kmeans_pytorch import kmeans
 import torch.nn.functional as F
 from torchvision import transforms as T
@@ -9,6 +10,21 @@ import sys
 import os
 from contextlib import contextmanager
 import numpy as np
+
+
+@dataclass
+class MultiLevelFeatures:
+    """Unified multilevel CLIP ViT features for FA-S2H."""
+
+    patch_tokens_by_layer: Dict[int, Tensor] = field(default_factory=dict)  # [B, N, D]
+    cls_tokens_by_layer: Dict[int, Tensor] = field(default_factory=dict)  # [B, D]
+    attentions_by_layer: Dict[int, Tensor] = field(default_factory=dict)  # [B, H, N+1, N+1]
+    final_cls: Tensor | None = None  # [B, D]
+    num_layers: int = 0
+    num_patches: int = 0
+    meta: Dict[str, Any] = field(default_factory=dict)
+
+
 @contextmanager
 def suppress_output():
     with open(os.devnull, 'w') as fnull:
@@ -44,7 +60,7 @@ class EnsembleFeatureExtractor(BaseFeatureExtractor):
         # features = torch.cat(features, dim=0)
         features = {}  # 不拼接，改为字典存储
         for i, model in enumerate(self.extractors):
-            features[i] = model(x).squeeze()
+            features[i] = model(x)
         return features
 
 class EnsembleFeatureExtractor_ot(BaseFeatureExtractor):
@@ -63,9 +79,11 @@ class EnsembleFeatureExtractor_ot(BaseFeatureExtractor):
         for i, model in enumerate(self.extractors):
             # features[i] = model(x).squeeze()
             x_tensor, x_embedding = model.global_local_features(x.to(x.device))
-            features[i] = x_tensor.squeeze()
-            cluster_center = self.get_cluster_center(x_embedding[0],x.device).unsqueeze(0)
-            features_local[i]=cluster_center
+            features[i] = x_tensor
+            cluster_centers = []
+            for b in range(x_embedding.shape[0]):
+                cluster_centers.append(self.get_cluster_center(x_embedding[b], x.device))
+            features_local[i] = torch.stack(cluster_centers, dim=0)
 
         return features,features_local
 
@@ -99,9 +117,11 @@ class EnsembleFeatureExtractor_ot3(BaseFeatureExtractor):
         for i, model in enumerate(self.extractors):
             # features[i] = model(x).squeeze()
             x_tensor, x_embedding = model.global_local_features(x.to(x.device))
-            features[i] = x_tensor.squeeze()
-            cluster_center = self.get_cluster_center(x_embedding[0],x.device).unsqueeze(0)
-            features_local[i]=cluster_center
+            features[i] = x_tensor
+            cluster_centers = []
+            for b in range(x_embedding.shape[0]):
+                cluster_centers.append(self.get_cluster_center(x_embedding[b], x.device))
+            features_local[i] = torch.stack(cluster_centers, dim=0)
 
         return features,features_local
 
@@ -138,6 +158,8 @@ class EnsembleFeatureLoss(nn.Module):
         for index, model in enumerate(self.extractors):
             gt = self.ground_truth[index]
             feature = feature_dict[index]
+            if feature.dim() == 1:
+                feature = feature.unsqueeze(0)
             loss += torch.mean(torch.sum(feature * gt, dim=1))
             
         loss = loss / len(self.extractors)
@@ -199,7 +221,6 @@ class EnsembleFeatureLoss_OT(nn.Module):
                 num_clusters=5,
                 distance='euclidean',
                 device=torch.device('cuda'),
-                iter_limit=100,  # 最大迭代次数，默认是 10
             )
             cluster_center = cluster_center.to('cuda')
         # print(cluster_ids_x)
@@ -319,7 +340,6 @@ class EnsembleFeatureLoss_OT_Auto(nn.Module):
                 num_clusters=5,
                 distance='euclidean',
                 device=torch.device('cuda'),
-                iter_limit=100,  # 最大迭代次数，默认是 10
             )
             cluster_center = cluster_center.to('cuda')
         # print(cluster_ids_x)
@@ -379,19 +399,44 @@ class EnsembleFeatureLoss_OT_foa_attack(nn.Module):
             self.ground_truth_local.append(cluster_center)
 
     def __call__(self, feature_dict: Dict[int, Tensor],feature_local_dict: Dict[int, Tensor], y: Any = None) -> Tensor:
+        return self.compute_components(feature_dict, feature_local_dict)["total_score"]
+
+    def compute_global_only(self, feature_dict: Dict[int, Tensor]) -> Tensor:
+        """Mean global-only score across models without local branch weighting."""
+        global_scores = []
+        for index, _model in enumerate(self.extractors):
+            gt = self.ground_truth[index]
+            feature = feature_dict[index]
+            if feature.dim() == 1:
+                feature = feature.unsqueeze(0)
+            if gt.dim() == 1:
+                gt = gt.unsqueeze(0)
+            global_scores.append(self.OT(gt, feature))
+        if not global_scores:
+            raise RuntimeError("No global scores computed.")
+        return torch.stack(global_scores).mean()
+
+    def compute_components(
+        self, feature_dict: Dict[int, Tensor], feature_local_dict: Dict[int, Tensor]
+    ) -> Dict[str, Tensor]:
         loss_list = []
         loss_local_list = []
         for index, model in enumerate(self.extractors):
-            gt_local = self.ground_truth_local[index].squeeze(0)
+            gt_local = self.ground_truth_local[index]
             gt = self.ground_truth[index]
-            feature = feature_dict[index].unsqueeze(0)
-            feature_local = feature_local_dict[index].squeeze(0)
+            feature = feature_dict[index]
+            feature_local = feature_local_dict[index]
+            if feature.dim() == 1:
+                feature = feature.unsqueeze(0)
+            if gt.dim() == 1:
+                gt = gt.unsqueeze(0)
             # print("gt_local",gt_local.shape)
             # print("feature_local", feature_local.shape)
-            local_loss = self.OT(gt_local, feature_local)
-            
-            # feat_loss = torch.mean(torch.sum(feature * gt, dim=1))
-            feat_loss = self.OT(gt,feature)
+            local_loss = torch.stack(
+                [self.OT(gt_local[b], feature_local[b]) for b in range(feature_local.shape[0])]
+            ).mean()
+
+            feat_loss = self.OT(gt, feature)
 
             loss_list.append(feat_loss)
             loss_local_list.append(local_loss)
@@ -423,11 +468,18 @@ class EnsembleFeatureLoss_OT_foa_attack(nn.Module):
             self.previous_loss_list[i] = total_losses[i].detach()
 
         # 加权总损失
-        total_loss = sum(
+        total_score = sum(
             weights_softmax[i] * total_losses[i]
             for i in range(len(self.extractors))
         )
-        return total_loss
+        global_score = torch.stack(loss_list).mean()
+        local_score = torch.stack(loss_local_list).mean()
+        return {
+            "foa_global_score": global_score,
+            "foa_local_score": local_score,
+            "foa_score": total_score,
+            "total_score": total_score,
+        }
 
     def get_cluster_center(self, embedding_img,device):
         # self.setup_seed(20)
@@ -439,7 +491,6 @@ class EnsembleFeatureLoss_OT_foa_attack(nn.Module):
                 num_clusters=self.cluster_number, # TODO
                 distance='euclidean',
                 device=device,
-                iter_limit=100,  # 最大迭代次数，默认是 10
             )
             cluster_center = cluster_center.to(device)
         # print(cluster_ids_x)
@@ -552,7 +603,6 @@ class EnsembleFeatureLoss_OT_ablation_wo_global(nn.Module):
                 num_clusters=self.cluster_number, # TODO
                 distance='euclidean',
                 device=device,
-                iter_limit=100,  # 最大迭代次数，默认是 10
             )
             cluster_center = cluster_center.to(device)
         return cluster_center
@@ -661,7 +711,6 @@ class EnsembleFeatureLoss_OT_ablation_wo_local(nn.Module):
                 num_clusters=self.cluster_number, # TODO
                 distance='euclidean',
                 device=device,
-                iter_limit=100,  # 最大迭代次数，默认是 10
             )
             cluster_center = cluster_center.to(device)
         return cluster_center
@@ -746,7 +795,6 @@ class EnsembleFeatureLoss_OT_ablation_wo_dynamic(nn.Module):
                 num_clusters=self.cluster_number, # TODO
                 distance='euclidean',
                 device=device,
-                iter_limit=100,  # 最大迭代次数，默认是 10
             )
             cluster_center = cluster_center.to(device)
         return cluster_center
