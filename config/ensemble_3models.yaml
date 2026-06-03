@@ -6,6 +6,7 @@ defaults:
 data:
   batch_size: 1
   num_samples: 100
+  skip_samples: 0
   output: "./foa_attack_output"
   cle_data_path: "resources/images/bigscale"
   tgt_data_path: "resources/images/target_images"
@@ -21,6 +22,7 @@ model:
   use_target_crop: true
   crop_scale: [0.5, 0.9] 
   ensemble: true
+  cluster_number: 5
   device: "cuda:0"# Using GPU 1
   backbone: ["B16", "B32", "Laion"]  # Use all models in ensemble
 
@@ -29,8 +31,62 @@ wandb:
   entity: ??? # fill your wandb entity
 
 blackbox:
-  model_name: "gemini"  # Can be gpt4o, claude, gemini, gpt_4v
+  model_name: "gpt4o"
+  provider: "gpt4o"  # set to "openrouter" to route via OpenRouter
+  vision_model: ""
+  text_model: ""
+  base_url: ""  # defaults to https://openrouter.ai/api/v1 when provider=openrouter
+  run_dir: ""
   batch_size: 1
   timeout: 30
+  enable_eval: false
 
 attack: 'fgsm' # [fgsm, mifgsm, pgd]
+attack_mode: "foa" # [foa, foa_sh, fa_s2h, hybrid, replace_local]
+seed: 2023
+
+fas2h:
+  rho: 0.3333333333
+  topk_ratio: 0.2
+  alpha: 0.3333333333
+  beta: 0.3333333333
+  gamma: 0.3333333333
+  lambda_path: 0.5
+  tau: 0.07
+  eta_attn: 0.3333333333
+  eta_cls: 0.3333333333
+  eta_rollout: 0.3333333333
+  route_terms: ["attn", "cls_coupling", "rollout"]
+  lambda_route: 0.3
+  lambda_anchor: 0.0
+  lambda_foa: 1.0
+  lambda_fa_s2h: 1.0
+  use_anchor: false
+  shallow_layers: null
+  rollout_row_normalize: true
+  rollout_add_residual: true
+  target_evidence_mode: "strict_rollout_semantic_mix"
+  log_full_curve: true
+
+foash:
+  carrier_type: "hybrid"
+  topk_ratio: 0.2
+  lambda_sh: 0.05
+  lambda_route: 0.01
+  mu: 0.5
+  tau: 0.07
+  use_dynamic_surrogate_weights: false
+
+logging:
+  log_full_loss_curve: true
+  log_step_metrics: true
+
+output:
+  result_json_name: "attack_results.json"
+  summary_json_name: "attack_summary.json"
+  save_adv_images: true
+  run_root: "./outputs/runs"
+  run_name: ""
+  phase: "attack"
+  save_step_jsonl: true
+  save_diagnostics: true

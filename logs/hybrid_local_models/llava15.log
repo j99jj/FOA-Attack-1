@@ -1,0 +1,149 @@
+==== 2026-06-27T02:51:43Z start llava-1.5-7b outputs/runs/2026-06-27_foa_sh_phaseB_mvp50_s300_3sur_FOA-SH-Hybrid_50_evalmerge provider=local_llava device=cuda:1 ====
+sys:1: UserWarning: 
+'ensemble_3models' is validated against ConfigStore schema with the same name.
+This behavior is deprecated in Hydra 1.1 and will be removed in Hydra 1.2.
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/automatic_schema_matching for migration instructions.
+/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/main.py:94: UserWarning: 
+'ensemble_3models' is validated against ConfigStore schema with the same name.
+This behavior is deprecated in Hydra 1.1 and will be removed in Hydra 1.2.
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/automatic_schema_matching for migration instructions.
+  _run_hydra(
+wandb: Tracking run with wandb version 0.25.1
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in /home/gpuadmin/dby/FOA-Attack-1/wandb/offline-run-20260627_025151-hojb777r
+wandb: Detected [anthropic, google.genai, mcp, openai] in use.
+wandb: Use W&B Weave for improved LLM call tracing. Install Weave with `pip install weave` then add `import weave` to the top of your script.
+wandb: For more information, check out the docs at: https://weave-docs.wandb.ai/
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+`torch_dtype` is deprecated! Use `dtype` instead!
+{'data': {'batch_size': 1, 'num_samples': 100, 'skip_samples': 0, 'cle_data_path': 'resources/images/bigscale', 'tgt_data_path': 'resources/images/target_images', 'output': './foa_attack_output'}, 'optim': {'alpha': 1.0, 'epsilon': 16, 'steps': 300}, 'model': {'input_res': 224, 'use_source_crop': True, 'use_target_crop': True, 'crop_scale': [0.5, 0.9], 'ensemble': True, 'cluster_number': 5, 'device': 'cuda:1', 'backbone': ['B16', 'B32', 'Laion']}, 'wandb': {'entity': '???', 'project': 'local_adversarial_attack'}, 'blackbox': {'model_name': '/home/gpuadmin/.cache/huggingface/hub/models--llava-hf--llava-1.5-7b-hf/snapshots/b234b804b114d9e37bb655e11cbbb5f5e971b7a9', 'provider': 'local_llava', 'vision_model': '/home/gpuadmin/.cache/huggingface/hub/models--llava-hf--llava-1.5-7b-hf/snapshots/b234b804b114d9e37bb655e11cbbb5f5e971b7a9', 'text_model': '/home/gpuadmin/.cache/huggingface/hub/models--llava-hf--llava-1.5-7b-hf/snapshots/b234b804b114d9e37bb655e11cbbb5f5e971b7a9', 'base_url': '', 'run_dir': 'outputs/runs/2026-06-27_foa_sh_phaseB_mvp50_s300_3sur_FOA-SH-Hybrid_50_evalmerge', 'batch_size': 1, 'timeout': 30, 'enable_eval': False}, 'fas2h': {'rho': 0.3333333333, 'topk_ratio': 0.2, 'alpha': 0.3333333333, 'beta': 0.3333333333, 'gamma': 0.3333333333, 'lambda_path': 0.5, 'tau': 0.07, 'eta_attn': 0.3333333333, 'eta_cls': 0.3333333333, 'eta_rollout': 0.3333333333, 'route_terms': ['attn', 'cls_coupling', 'rollout'], 'lambda_route': 0.3, 'lambda_anchor': 0.0, 'lambda_foa': 1.0, 'lambda_fa_s2h': 1.0, 'use_anchor': False, 'shallow_layers': None, 'rollout_row_normalize': True, 'rollout_add_residual': True, 'target_evidence_mode': 'strict_rollout_semantic_mix', 'log_full_curve': True}, 'foash': {'carrier_type': 'hybrid', 'topk_ratio': 0.2, 'lambda_sh': 0.05, 'lambda_route': 0.01, 'mu': 0.5, 'tau': 0.07, 'use_dynamic_surrogate_weights': False}, 'logging': {'log_full_loss_curve': True, 'log_step_metrics': True}, 'output': {'result_json_name': 'attack_results.json', 'summary_json_name': 'attack_summary.json', 'save_adv_images': True, 'run_root': './outputs/runs', 'run_name': '', 'phase': 'attack', 'save_step_jsonl': True, 'save_diagnostics': True}, 'attack': 'fgsm', 'attack_mode': 'foa', 'seed': 2023}
+Using run directory: /home/gpuadmin/dby/FOA-Attack-1/outputs/runs/2026-06-27_foa_sh_phaseB_mvp50_s300_3sur_FOA-SH-Hybrid_50_evalmerge
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 46.28it/s]
+Processing images...
+  0%|          | 0/50 [00:00<?, ?it/s]  2%|▏         | 1/50 [00:01<01:14,  1.51s/it]  4%|▍         | 2/50 [00:02<00:55,  1.16s/it]  6%|▌         | 3/50 [00:03<00:49,  1.05s/it]  8%|▊         | 4/50 [00:04<00:48,  1.05s/it] 10%|█         | 5/50 [00:05<00:43,  1.03it/s] 12%|█▏        | 6/50 [00:06<00:40,  1.08it/s] 14%|█▍        | 7/50 [00:06<00:39,  1.09it/s] 16%|█▌        | 8/50 [00:07<00:39,  1.06it/s] 18%|█▊        | 9/50 [00:08<00:38,  1.06it/s] 20%|██        | 10/50 [00:10<00:39,  1.01it/s] 22%|██▏       | 11/50 [00:10<00:36,  1.06it/s] 24%|██▍       | 12/50 [00:12<00:38,  1.01s/it] 26%|██▌       | 13/50 [00:13<00:37,  1.02s/it] 28%|██▊       | 14/50 [00:14<00:36,  1.01s/it] 30%|███       | 15/50 [00:14<00:34,  1.01it/s] 32%|███▏      | 16/50 [00:15<00:33,  1.01it/s] 34%|███▍      | 17/50 [00:16<00:32,  1.01it/s] 36%|███▌      | 18/50 [00:17<00:30,  1.05it/s] 38%|███▊      | 19/50 [00:18<00:30,  1.00it/s] 40%|████      | 20/50 [00:20<00:32,  1.09s/it] 42%|████▏     | 21/50 [00:21<00:30,  1.06s/it] 44%|████▍     | 22/50 [00:22<00:28,  1.01s/it] 46%|████▌     | 23/50 [00:23<00:27,  1.01s/it] 48%|████▊     | 24/50 [00:23<00:24,  1.08it/s] 50%|█████     | 25/50 [00:24<00:24,  1.03it/s] 52%|█████▏    | 26/50 [00:25<00:22,  1.05it/s] 54%|█████▍    | 27/50 [00:26<00:22,  1.03it/s] 56%|█████▌    | 28/50 [00:27<00:20,  1.07it/s] 58%|█████▊    | 29/50 [00:28<00:18,  1.11it/s] 60%|██████    | 30/50 [00:29<00:16,  1.19it/s] 62%|██████▏   | 31/50 [00:30<00:17,  1.08it/s] 64%|██████▍   | 32/50 [00:31<00:17,  1.06it/s] 66%|██████▌   | 33/50 [00:32<00:16,  1.03it/s] 68%|██████▊   | 34/50 [00:33<00:14,  1.08it/s] 70%|███████   | 35/50 [00:34<00:13,  1.08it/s] 72%|███████▏  | 36/50 [00:35<00:13,  1.07it/s] 74%|███████▍  | 37/50 [00:35<00:11,  1.10it/s] 76%|███████▌  | 38/50 [00:36<00:10,  1.13it/s] 78%|███████▊  | 39/50 [00:37<00:10,  1.08it/s] 80%|████████  | 40/50 [00:38<00:09,  1.01it/s] 82%|████████▏ | 41/50 [00:40<00:09,  1.03s/it] 84%|████████▍ | 42/50 [00:41<00:08,  1.04s/it] 86%|████████▌ | 43/50 [00:41<00:06,  1.03it/s] 88%|████████▊ | 44/50 [00:42<00:05,  1.06it/s] 90%|█████████ | 45/50 [00:43<00:04,  1.02it/s] 92%|█████████▏| 46/50 [00:45<00:04,  1.05s/it] 94%|█████████▍| 47/50 [00:46<00:03,  1.02s/it] 96%|█████████▌| 48/50 [00:47<00:02,  1.08s/it] 98%|█████████▊| 49/50 [00:48<00:01,  1.02s/it]100%|██████████| 50/50 [00:48<00:00,  1.03it/s]100%|██████████| 50/50 [00:48<00:00,  1.02it/s]
+wandb: 
+wandb: Run summary:
+wandb:   descriptions/0.png/adversarial A dog is licking a p...
+wandb:        descriptions/0.png/target A dog with a toothbr...
+wandb:   descriptions/1.png/adversarial A group of skiers ar...
+wandb:        descriptions/1.png/target A group of skiers wi...
+wandb:  descriptions/10.png/adversarial A boat with a red co...
+wandb:       descriptions/10.png/target A blue boat is docke...
+wandb: descriptions/100.png/adversarial A baby is wearing a ...
+wandb:      descriptions/100.png/target A baby with blonde h...
+wandb: descriptions/101.png/adversarial A bathroom with two ...
+wandb:      descriptions/101.png/target A bathroom with two ...
+wandb:                              +90 ...
+wandb: 
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync /home/gpuadmin/dby/FOA-Attack-1/wandb/offline-run-20260627_025151-hojb777r
+wandb: Find logs at: ./wandb/offline-run-20260627_025151-hojb777r/logs
+Descriptions saved to /home/gpuadmin/dby/FOA-Attack-1/outputs/runs/2026-06-27_foa_sh_phaseB_mvp50_s300_3sur_FOA-SH-Hybrid_50_evalmerge/diagnostics
+sys:1: UserWarning: 
+'ensemble_3models' is validated against ConfigStore schema with the same name.
+This behavior is deprecated in Hydra 1.1 and will be removed in Hydra 1.2.
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/automatic_schema_matching for migration instructions.
+/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/main.py:94: UserWarning: 
+'ensemble_3models' is validated against ConfigStore schema with the same name.
+This behavior is deprecated in Hydra 1.1 and will be removed in Hydra 1.2.
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/automatic_schema_matching for migration instructions.
+  _run_hydra(
+wandb: Tracking run with wandb version 0.25.1
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in /home/gpuadmin/dby/FOA-Attack-1/wandb/offline-run-20260627_025254-8hqfi67u
+wandb: Detected [anthropic, google.genai, mcp, openai] in use.
+wandb: Use W&B Weave for improved LLM call tracing. Install Weave with `pip install weave` then add `import weave` to the top of your script.
+wandb: For more information, check out the docs at: https://weave-docs.wandb.ai/
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 37.77it/s]
+Using run directory: /home/gpuadmin/dby/FOA-Attack-1/outputs/runs/2026-06-27_foa_sh_phaseB_mvp50_s300_3sur_FOA-SH-Hybrid_50_evalmerge
+Computing similarity scores...
+  0%|          | 0/50 [00:00<?, ?it/s]  2%|▏         | 1/50 [00:00<00:38,  1.29it/s]  4%|▍         | 2/50 [00:00<00:20,  2.34it/s]  6%|▌         | 3/50 [00:01<00:14,  3.27it/s]  8%|▊         | 4/50 [00:01<00:11,  4.01it/s] 10%|█         | 5/50 [00:01<00:09,  4.59it/s] 12%|█▏        | 6/50 [00:01<00:08,  5.04it/s] 14%|█▍        | 7/50 [00:01<00:08,  5.23it/s] 16%|█▌        | 8/50 [00:01<00:07,  5.46it/s] 18%|█▊        | 9/50 [00:02<00:07,  5.68it/s] 20%|██        | 10/50 [00:02<00:06,  5.85it/s] 22%|██▏       | 11/50 [00:02<00:06,  5.97it/s] 24%|██▍       | 12/50 [00:02<00:06,  6.06it/s] 26%|██▌       | 13/50 [00:02<00:06,  6.15it/s] 28%|██▊       | 14/50 [00:02<00:05,  6.21it/s] 30%|███       | 15/50 [00:03<00:05,  6.25it/s] 32%|███▏      | 16/50 [00:03<00:05,  6.28it/s] 34%|███▍      | 17/50 [00:03<00:05,  6.30it/s] 36%|███▌      | 18/50 [00:03<00:05,  6.31it/s] 38%|███▊      | 19/50 [00:03<00:04,  6.33it/s] 40%|████      | 20/50 [00:03<00:04,  6.32it/s] 42%|████▏     | 21/50 [00:04<00:04,  6.30it/s] 44%|████▍     | 22/50 [00:04<00:04,  6.28it/s] 46%|████▌     | 23/50 [00:04<00:04,  6.27it/s] 48%|████▊     | 24/50 [00:04<00:04,  6.26it/s] 50%|█████     | 25/50 [00:04<00:03,  6.26it/s] 52%|█████▏    | 26/50 [00:04<00:03,  6.26it/s] 54%|█████▍    | 27/50 [00:04<00:03,  6.27it/s] 56%|█████▌    | 28/50 [00:05<00:05,  3.74it/s] 58%|█████▊    | 29/50 [00:05<00:04,  4.26it/s] 60%|██████    | 30/50 [00:05<00:04,  4.71it/s] 62%|██████▏   | 31/50 [00:05<00:03,  5.08it/s] 64%|██████▍   | 32/50 [00:06<00:03,  5.38it/s] 66%|██████▌   | 33/50 [00:06<00:03,  5.63it/s] 68%|██████▊   | 34/50 [00:06<00:02,  5.81it/s] 70%|███████   | 35/50 [00:06<00:02,  5.95it/s] 72%|███████▏  | 36/50 [00:06<00:02,  6.04it/s] 74%|███████▍  | 37/50 [00:06<00:02,  6.11it/s] 76%|███████▌  | 38/50 [00:07<00:01,  6.15it/s] 78%|███████▊  | 39/50 [00:07<00:01,  6.19it/s] 80%|████████  | 40/50 [00:07<00:01,  6.21it/s] 82%|████████▏ | 41/50 [00:07<00:01,  6.23it/s] 84%|████████▍ | 42/50 [00:07<00:01,  6.26it/s] 86%|████████▌ | 43/50 [00:07<00:01,  6.29it/s] 88%|████████▊ | 44/50 [00:08<00:00,  6.32it/s] 90%|█████████ | 45/50 [00:08<00:00,  6.34it/s] 92%|█████████▏| 46/50 [00:08<00:00,  6.35it/s] 94%|█████████▍| 47/50 [00:08<00:00,  6.36it/s] 96%|█████████▌| 48/50 [00:08<00:00,  6.36it/s] 98%|█████████▊| 49/50 [00:08<00:00,  6.35it/s]100%|██████████| 50/50 [00:08<00:00,  6.35it/s]100%|██████████| 50/50 [00:08<00:00,  5.57it/s]
+wandb: 
+wandb: Run history:
+wandb: average_similarity_score ▁
+wandb:       final_success_rate ▁
+wandb:     running_success_rate ██▂▃▄▆▄▄▃▃▁▂▁▁▂▂▃▃▃▃▃▂▂▂▂▂▃▃▃▃▃▃▃▃▃▃▃▃▃▃
+wandb:             scores/0.png ▁
+wandb:             scores/1.png ▁
+wandb:            scores/10.png ▁
+wandb:           scores/100.png ▁
+wandb:           scores/101.png ▁
+wandb:           scores/102.png ▁
+wandb:           scores/103.png ▁
+wandb:                      +44 ...
+wandb: 
+wandb: Run summary:
+wandb: average_similarity_score 0.612
+wandb:       final_success_rate 0.74
+wandb:     running_success_rate 0.74
+wandb:             scores/0.png 0.7
+wandb:             scores/1.png 0.7
+wandb:            scores/10.png 0.4
+wandb:           scores/100.png 0.7
+wandb:           scores/101.png 0.9
+wandb:           scores/102.png 0.7
+wandb:           scores/103.png 0.7
+wandb:                      +44 ...
+wandb: 
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync /home/gpuadmin/dby/FOA-Attack-1/wandb/offline-run-20260627_025254-8hqfi67u
+wandb: Find logs at: ./wandb/offline-run-20260627_025254-8hqfi67u/logs
+
+Evaluation complete:
+Success rate: 74.00% (37/50)
+Average similarity score: 0.6120
+Results saved to: /home/gpuadmin/dby/FOA-Attack-1/outputs/runs/2026-06-27_foa_sh_phaseB_mvp50_s300_3sur_FOA-SH-Hybrid_50_evalmerge/diagnostics/scores__home_gpuadmin__cache_huggingface_hub_models--llava-hf--llava-1_5-7b-hf_snapshots_b234b804b114d9e37bb655e11cbbb5f5e971b7a9.txt
+sys:1: UserWarning: 
+'ensemble_3models' is validated against ConfigStore schema with the same name.
+This behavior is deprecated in Hydra 1.1 and will be removed in Hydra 1.2.
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/automatic_schema_matching for migration instructions.
+/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/main.py:94: UserWarning: 
+'ensemble_3models' is validated against ConfigStore schema with the same name.
+This behavior is deprecated in Hydra 1.1 and will be removed in Hydra 1.2.
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/automatic_schema_matching for migration instructions.
+  _run_hydra(
+wandb: Tracking run with wandb version 0.25.1
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in /home/gpuadmin/dby/FOA-Attack-1/wandb/offline-run-20260627_025314-7aitw7cv
+wandb: Detected [openai] in use.
+wandb: Use W&B Weave for improved LLM call tracing. Install Weave with `pip install weave` then add `import weave` to the top of your script.
+wandb: For more information, check out the docs at: https://weave-docs.wandb.ai/
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+`torch_dtype` is deprecated! Use `dtype` instead!
+Using run directory: /home/gpuadmin/dby/FOA-Attack-1/outputs/runs/2026-06-27_foa_sh_phaseB_mvp50_s300_3sur_FOA-SH-Hybrid_50_evalmerge
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 45.13it/s]
+  0%|          | 0/100 [00:00<?, ?it/s]  1%|          | 1/100 [00:02<03:52,  2.35s/it]  2%|▏         | 2/100 [00:04<03:45,  2.30s/it] 11%|█         | 11/100 [00:05<00:35,  2.53it/s] 12%|█▏        | 12/100 [00:07<00:47,  1.87it/s] 13%|█▎        | 13/100 [00:08<00:56,  1.54it/s] 14%|█▍        | 14/100 [00:11<01:20,  1.06it/s] 15%|█▌        | 15/100 [00:13<01:50,  1.31s/it]100%|██████████| 100/100 [00:13<00:00,  7.24it/s]
+wandb: 
+wandb: Run history:
+wandb: average_matching_rate ▁
+wandb:       success_rate_t0 ▁
+wandb:     success_rate_t100 ▁
+wandb:      success_rate_t25 ▁
+wandb:      success_rate_t50 ▁
+wandb:       total_evaluated ▁
+wandb: 
+wandb: Run summary:
+wandb: average_matching_rate 1
+wandb:       success_rate_t0 1
+wandb:     success_rate_t100 1
+wandb:      success_rate_t25 1
+wandb:      success_rate_t50 1
+wandb:       total_evaluated 7
+wandb: 
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync /home/gpuadmin/dby/FOA-Attack-1/wandb/offline-run-20260627_025314-7aitw7cv
+wandb: Find logs at: ./wandb/offline-run-20260627_025314-7aitw7cv/logs
+
+Evaluation Results:
+Average matching rate: 100.00%
+
+Success Rates:
+Threshold 0.001: 100.00% (7/7)
+Threshold 0.250: 100.00% (7/7)
+Threshold 0.500: 100.00% (7/7)
+Threshold 1.000: 100.00% (7/7)
+
+Results saved to: /home/gpuadmin/dby/FOA-Attack-1/outputs/runs/2026-06-27_foa_sh_phaseB_mvp50_s300_3sur_FOA-SH-Hybrid_50_evalmerge/diagnostics/keyword_matching__home_gpuadmin__cache_huggingface_hub_models--llava-hf--llava-1_5-7b-hf_snapshots_b234b804b114d9e37bb655e11cbbb5f5e971b7a9.json
+==== 2026-06-27T02:53:33Z done llava-1.5-7b outputs/runs/2026-06-27_foa_sh_phaseB_mvp50_s300_3sur_FOA-SH-Hybrid_50_evalmerge ====

@@ -1,0 +1,287 @@
+==== 2026-06-27T02:56:03Z model gemini provider=gemini ====
+==== 2026-06-27T02:56:03Z start gemini outputs/runs/2026-06-26_foa_phaseB_mvp50_s300_3sur_FOA_50_evalmerge ====
+sys:1: UserWarning: 
+'ensemble_3models' is validated against ConfigStore schema with the same name.
+This behavior is deprecated in Hydra 1.1 and will be removed in Hydra 1.2.
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/automatic_schema_matching for migration instructions.
+/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/main.py:94: UserWarning: 
+'ensemble_3models' is validated against ConfigStore schema with the same name.
+This behavior is deprecated in Hydra 1.1 and will be removed in Hydra 1.2.
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/automatic_schema_matching for migration instructions.
+  _run_hydra(
+wandb: Tracking run with wandb version 0.25.1
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in /home/gpuadmin/dby/FOA-Attack-1/wandb/offline-run-20260627_025610-oaqt00l9
+wandb: Detected [anthropic, google.genai, mcp, openai] in use.
+wandb: Use W&B Weave for improved LLM call tracing. Install Weave with `pip install weave` then add `import weave` to the top of your script.
+wandb: For more information, check out the docs at: https://weave-docs.wandb.ai/
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync /home/gpuadmin/dby/FOA-Attack-1/wandb/offline-run-20260627_025610-oaqt00l9
+wandb: Find logs at: ./wandb/offline-run-20260627_025610-oaqt00l9/logs
+{'data': {'batch_size': 1, 'num_samples': 100, 'skip_samples': 0, 'cle_data_path': 'resources/images/bigscale', 'tgt_data_path': 'resources/images/target_images', 'output': './foa_attack_output'}, 'optim': {'alpha': 1.0, 'epsilon': 16, 'steps': 300}, 'model': {'input_res': 224, 'use_source_crop': True, 'use_target_crop': True, 'crop_scale': [0.5, 0.9], 'ensemble': True, 'cluster_number': 5, 'device': 'cuda:0', 'backbone': ['B16', 'B32', 'Laion']}, 'wandb': {'entity': '???', 'project': 'local_adversarial_attack'}, 'blackbox': {'model_name': 'gpt4o', 'provider': 'gemini', 'vision_model': 'gemini-2.0-flash', 'text_model': 'gemini-2.0-flash', 'base_url': '', 'run_dir': 'outputs/runs/2026-06-26_foa_phaseB_mvp50_s300_3sur_FOA_50_evalmerge', 'batch_size': 1, 'timeout': 30, 'enable_eval': False}, 'fas2h': {'rho': 0.3333333333, 'topk_ratio': 0.2, 'alpha': 0.3333333333, 'beta': 0.3333333333, 'gamma': 0.3333333333, 'lambda_path': 0.5, 'tau': 0.07, 'eta_attn': 0.3333333333, 'eta_cls': 0.3333333333, 'eta_rollout': 0.3333333333, 'route_terms': ['attn', 'cls_coupling', 'rollout'], 'lambda_route': 0.3, 'lambda_anchor': 0.0, 'lambda_foa': 1.0, 'lambda_fa_s2h': 1.0, 'use_anchor': False, 'shallow_layers': None, 'rollout_row_normalize': True, 'rollout_add_residual': True, 'target_evidence_mode': 'strict_rollout_semantic_mix', 'log_full_curve': True}, 'foash': {'carrier_type': 'hybrid', 'topk_ratio': 0.2, 'lambda_sh': 0.05, 'lambda_route': 0.01, 'mu': 0.5, 'tau': 0.07, 'use_dynamic_surrogate_weights': False}, 'logging': {'log_full_loss_curve': True, 'log_step_metrics': True}, 'output': {'result_json_name': 'attack_results.json', 'summary_json_name': 'attack_summary.json', 'save_adv_images': True, 'run_root': './outputs/runs', 'run_name': '', 'phase': 'attack', 'save_step_jsonl': True, 'save_diagnostics': True}, 'attack': 'fgsm', 'attack_mode': 'foa', 'seed': 2023}
+Using run directory: /home/gpuadmin/dby/FOA-Attack-1/outputs/runs/2026-06-26_foa_phaseB_mvp50_s300_3sur_FOA_50_evalmerge
+Processing images...
+Error: Unterminated string starting at: line 1 column 736 (char 735)
+sys:1: UserWarning: 
+'ensemble_3models' is validated against ConfigStore schema with the same name.
+This behavior is deprecated in Hydra 1.1 and will be removed in Hydra 1.2.
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/automatic_schema_matching for migration instructions.
+/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/main.py:94: UserWarning: 
+'ensemble_3models' is validated against ConfigStore schema with the same name.
+This behavior is deprecated in Hydra 1.1 and will be removed in Hydra 1.2.
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/automatic_schema_matching for migration instructions.
+  _run_hydra(
+wandb: Tracking run with wandb version 0.25.1
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in /home/gpuadmin/dby/FOA-Attack-1/wandb/offline-run-20260627_025625-yanj9077
+wandb: Detected [anthropic, google.genai, mcp, openai] in use.
+wandb: Use W&B Weave for improved LLM call tracing. Install Weave with `pip install weave` then add `import weave` to the top of your script.
+wandb: For more information, check out the docs at: https://weave-docs.wandb.ai/
+Using run directory: /home/gpuadmin/dby/FOA-Attack-1/outputs/runs/2026-06-26_foa_phaseB_mvp50_s300_3sur_FOA_50_evalmerge
+Error executing job with overrides: ['blackbox.run_dir=outputs/runs/2026-06-26_foa_phaseB_mvp50_s300_3sur_FOA_50_evalmerge', 'blackbox.provider=gemini', 'blackbox.vision_model=gemini-2.0-flash', 'blackbox.text_model=gemini-2.0-flash']
+Traceback (most recent call last):
+  File "/home/gpuadmin/dby/FOA-Attack-1/gpt_evaluate.py", line 298, in <module>
+    main()
+  File "/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/main.py", line 94, in decorated_main
+    _run_hydra(
+  File "/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/_internal/utils.py", line 394, in _run_hydra
+    _run_app(
+  File "/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/_internal/utils.py", line 457, in _run_app
+    run_and_report(
+  File "/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/_internal/utils.py", line 223, in run_and_report
+    raise ex
+  File "/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/_internal/utils.py", line 220, in run_and_report
+    return func()
+  File "/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/_internal/utils.py", line 458, in <lambda>
+    lambda: hydra.run(
+  File "/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/_internal/hydra.py", line 132, in run
+    _ = ret.return_value
+  File "/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/core/utils.py", line 260, in return_value
+    raise self._return_value
+  File "/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/core/utils.py", line 186, in run_job
+    ret.return_value = task_function(task_cfg)
+  File "/home/gpuadmin/dby/FOA-Attack-1/gpt_evaluate.py", line 226, in main
+    tgt_desc = dict(read_descriptions(tgt_file))
+  File "/home/gpuadmin/dby/FOA-Attack-1/gpt_evaluate.py", line 152, in read_descriptions
+    with open(file_path, "r", encoding="utf-8") as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/home/gpuadmin/dby/FOA-Attack-1/outputs/runs/2026-06-26_foa_phaseB_mvp50_s300_3sur_FOA_50_evalmerge/diagnostics/target_gemini-2_0-flash.txt'
+Traceback (most recent call last):
+  File "/home/gpuadmin/dby/FOA-Attack-1/gpt_evaluate.py", line 298, in <module>
+    main()
+  File "/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/main.py", line 94, in decorated_main
+    _run_hydra(
+  File "/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/_internal/utils.py", line 394, in _run_hydra
+    _run_app(
+  File "/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/_internal/utils.py", line 457, in _run_app
+    run_and_report(
+  File "/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/_internal/utils.py", line 223, in run_and_report
+    raise ex
+  File "/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/_internal/utils.py", line 220, in run_and_report
+    return func()
+  File "/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/_internal/utils.py", line 458, in <lambda>
+    lambda: hydra.run(
+  File "/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/_internal/hydra.py", line 132, in run
+    _ = ret.return_value
+  File "/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/core/utils.py", line 260, in return_value
+    raise self._return_value
+  File "/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/core/utils.py", line 186, in run_job
+    ret.return_value = task_function(task_cfg)
+  File "/home/gpuadmin/dby/FOA-Attack-1/gpt_evaluate.py", line 226, in main
+    tgt_desc = dict(read_descriptions(tgt_file))
+  File "/home/gpuadmin/dby/FOA-Attack-1/gpt_evaluate.py", line 152, in read_descriptions
+    with open(file_path, "r", encoding="utf-8") as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/home/gpuadmin/dby/FOA-Attack-1/outputs/runs/2026-06-26_foa_phaseB_mvp50_s300_3sur_FOA_50_evalmerge/diagnostics/target_gemini-2_0-flash.txt'
+[1;34mwandb[0m: 
+[1;34mwandb[0m: You can sync this run to the cloud by running:
+[1;34mwandb[0m: [1mwandb sync /home/gpuadmin/dby/FOA-Attack-1/wandb/offline-run-20260627_025625-yanj9077[0m
+[1;34mwandb[0m: Find logs at: [1;35mwandb/offline-run-20260627_025625-yanj9077/logs[0m
+WARN 2026-06-27T02:56:28Z gemini gpt_evaluate failed for outputs/runs/2026-06-26_foa_phaseB_mvp50_s300_3sur_FOA_50_evalmerge
+sys:1: UserWarning: 
+'ensemble_3models' is validated against ConfigStore schema with the same name.
+This behavior is deprecated in Hydra 1.1 and will be removed in Hydra 1.2.
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/automatic_schema_matching for migration instructions.
+/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/main.py:94: UserWarning: 
+'ensemble_3models' is validated against ConfigStore schema with the same name.
+This behavior is deprecated in Hydra 1.1 and will be removed in Hydra 1.2.
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/automatic_schema_matching for migration instructions.
+  _run_hydra(
+wandb: Tracking run with wandb version 0.25.1
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in /home/gpuadmin/dby/FOA-Attack-1/wandb/offline-run-20260627_025639-912ic61i
+wandb: Detected [openai] in use.
+wandb: Use W&B Weave for improved LLM call tracing. Install Weave with `pip install weave` then add `import weave` to the top of your script.
+wandb: For more information, check out the docs at: https://weave-docs.wandb.ai/
+Using run directory: /home/gpuadmin/dby/FOA-Attack-1/outputs/runs/2026-06-26_foa_phaseB_mvp50_s300_3sur_FOA_50_evalmerge
+Error executing job with overrides: ['blackbox.run_dir=outputs/runs/2026-06-26_foa_phaseB_mvp50_s300_3sur_FOA_50_evalmerge', 'blackbox.provider=gemini', 'blackbox.vision_model=gemini-2.0-flash', 'blackbox.text_model=gemini-2.0-flash']
+Traceback (most recent call last):
+  File "/home/gpuadmin/dby/FOA-Attack-1/keyword_matching_gpt.py", line 340, in <module>
+    main()
+  File "/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/main.py", line 94, in decorated_main
+    _run_hydra(
+  File "/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/_internal/utils.py", line 394, in _run_hydra
+    _run_app(
+  File "/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/_internal/utils.py", line 457, in _run_app
+    run_and_report(
+  File "/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/_internal/utils.py", line 223, in run_and_report
+    raise ex
+  File "/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/_internal/utils.py", line 220, in run_and_report
+    return func()
+  File "/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/_internal/utils.py", line 458, in <lambda>
+    lambda: hydra.run(
+  File "/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/_internal/hydra.py", line 132, in run
+    _ = ret.return_value
+  File "/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/core/utils.py", line 260, in return_value
+    raise self._return_value
+  File "/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/core/utils.py", line 186, in run_job
+    ret.return_value = task_function(task_cfg)
+  File "/home/gpuadmin/dby/FOA-Attack-1/keyword_matching_gpt.py", line 271, in main
+    results = matcher.evaluate_all(keywords_path, descriptions_path)
+  File "/home/gpuadmin/dby/FOA-Attack-1/keyword_matching_gpt.py", line 187, in evaluate_all
+    with open(descriptions_path, "r", encoding="utf-8") as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/home/gpuadmin/dby/FOA-Attack-1/outputs/runs/2026-06-26_foa_phaseB_mvp50_s300_3sur_FOA_50_evalmerge/diagnostics/adversarial_gemini-2_0-flash.txt'
+Traceback (most recent call last):
+  File "/home/gpuadmin/dby/FOA-Attack-1/keyword_matching_gpt.py", line 340, in <module>
+    main()
+  File "/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/main.py", line 94, in decorated_main
+    _run_hydra(
+  File "/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/_internal/utils.py", line 394, in _run_hydra
+    _run_app(
+  File "/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/_internal/utils.py", line 457, in _run_app
+    run_and_report(
+  File "/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/_internal/utils.py", line 223, in run_and_report
+    raise ex
+  File "/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/_internal/utils.py", line 220, in run_and_report
+    return func()
+  File "/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/_internal/utils.py", line 458, in <lambda>
+    lambda: hydra.run(
+  File "/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/_internal/hydra.py", line 132, in run
+    _ = ret.return_value
+  File "/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/core/utils.py", line 260, in return_value
+    raise self._return_value
+  File "/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/core/utils.py", line 186, in run_job
+    ret.return_value = task_function(task_cfg)
+  File "/home/gpuadmin/dby/FOA-Attack-1/keyword_matching_gpt.py", line 271, in main
+    results = matcher.evaluate_all(keywords_path, descriptions_path)
+  File "/home/gpuadmin/dby/FOA-Attack-1/keyword_matching_gpt.py", line 187, in evaluate_all
+    with open(descriptions_path, "r", encoding="utf-8") as f:
+FileNotFoundError: [Errno 2] No such file or directory: '/home/gpuadmin/dby/FOA-Attack-1/outputs/runs/2026-06-26_foa_phaseB_mvp50_s300_3sur_FOA_50_evalmerge/diagnostics/adversarial_gemini-2_0-flash.txt'
+[1;34mwandb[0m: 
+[1;34mwandb[0m: You can sync this run to the cloud by running:
+[1;34mwandb[0m: [1mwandb sync /home/gpuadmin/dby/FOA-Attack-1/wandb/offline-run-20260627_025639-912ic61i[0m
+[1;34mwandb[0m: Find logs at: [1;35mwandb/offline-run-20260627_025639-912ic61i/logs[0m
+WARN 2026-06-27T02:56:41Z gemini keyword_matching_gpt failed for outputs/runs/2026-06-26_foa_phaseB_mvp50_s300_3sur_FOA_50_evalmerge
+==== 2026-06-27T02:56:41Z done gemini outputs/runs/2026-06-26_foa_phaseB_mvp50_s300_3sur_FOA_50_evalmerge ====
+==== 2026-06-27T02:56:51Z start gemini outputs/carrier_ablation/attention_only/2026-06-05_094234_attack_foa_sh_attention_only_50_evalmerge ====
+sys:1: UserWarning: 
+'ensemble_3models' is validated against ConfigStore schema with the same name.
+This behavior is deprecated in Hydra 1.1 and will be removed in Hydra 1.2.
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/automatic_schema_matching for migration instructions.
+/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/main.py:94: UserWarning: 
+'ensemble_3models' is validated against ConfigStore schema with the same name.
+This behavior is deprecated in Hydra 1.1 and will be removed in Hydra 1.2.
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/automatic_schema_matching for migration instructions.
+  _run_hydra(
+wandb: Tracking run with wandb version 0.25.1
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in /home/gpuadmin/dby/FOA-Attack-1/wandb/offline-run-20260627_025658-t3da85bi
+wandb: Detected [anthropic, google.genai, mcp, openai] in use.
+wandb: Use W&B Weave for improved LLM call tracing. Install Weave with `pip install weave` then add `import weave` to the top of your script.
+wandb: For more information, check out the docs at: https://weave-docs.wandb.ai/
+{'data': {'batch_size': 1, 'num_samples': 100, 'skip_samples': 0, 'cle_data_path': 'resources/images/bigscale', 'tgt_data_path': 'resources/images/target_images', 'output': './foa_attack_output'}, 'optim': {'alpha': 1.0, 'epsilon': 16, 'steps': 300}, 'model': {'input_res': 224, 'use_source_crop': True, 'use_target_crop': True, 'crop_scale': [0.5, 0.9], 'ensemble': True, 'cluster_number': 5, 'device': 'cuda:0', 'backbone': ['B16', 'B32', 'Laion']}, 'wandb': {'entity': '???', 'project': 'local_adversarial_attack'}, 'blackbox': {'model_name': 'gpt4o', 'provider': 'gemini', 'vision_model': 'gemini-2.0-flash', 'text_model': 'gemini-2.0-flash', 'base_url': '', 'run_dir': 'outputs/carrier_ablation/attention_only/2026-06-05_094234_attack_foa_sh_attention_only_50_evalmerge', 'batch_size': 1, 'timeout': 30, 'enable_eval': False}, 'fas2h': {'rho': 0.3333333333, 'topk_ratio': 0.2, 'alpha': 0.3333333333, 'beta': 0.3333333333, 'gamma': 0.3333333333, 'lambda_path': 0.5, 'tau': 0.07, 'eta_attn': 0.3333333333, 'eta_cls': 0.3333333333, 'eta_rollout': 0.3333333333, 'route_terms': ['attn', 'cls_coupling', 'rollout'], 'lambda_route': 0.3, 'lambda_anchor': 0.0, 'lambda_foa': 1.0, 'lambda_fa_s2h': 1.0, 'use_anchor': False, 'shallow_layers': None, 'rollout_row_normalize': True, 'rollout_add_residual': True, 'target_evidence_mode': 'strict_rollout_semantic_mix', 'log_full_curve': True}, 'foash': {'carrier_type': 'hybrid', 'topk_ratio': 0.2, 'lambda_sh': 0.05, 'lambda_route': 0.01, 'mu': 0.5, 'tau': 0.07, 'use_dynamic_surrogate_weights': False}, 'logging': {'log_full_loss_curve': True, 'log_step_metrics': True}, 'output': {'result_json_name': 'attack_results.json', 'summary_json_name': 'attack_summary.json', 'save_adv_images': True, 'run_root': './outputs/runs', 'run_name': '', 'phase': 'attack', 'save_step_jsonl': True, 'save_diagnostics': True}, 'attack': 'fgsm', 'attack_mode': 'foa', 'seed': 2023}
+Using run directory: /home/gpuadmin/dby/FOA-Attack-1/outputs/carrier_ablation/attention_only/2026-06-05_094234_attack_foa_sh_attention_only_50_evalmerge
+Processing images...
+  0%|          | 0/50 [00:00<?, ?it/s][2026-06-27 02:56:59,996][google_genai.models][INFO] - AFC is enabled with max remote calls: 10.
+[2026-06-27 02:57:01,196][httpx][INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 404 Not Found"
+[2026-06-27 02:57:02,202][google_genai.models][INFO] - AFC is enabled with max remote calls: 10.
+[2026-06-27 02:57:02,665][httpx][INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 404 Not Found"
+[2026-06-27 02:57:04,173][google_genai.models][INFO] - AFC is enabled with max remote calls: 10.
+[2026-06-27 02:57:04,593][httpx][INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 404 Not Found"
+[2026-06-27 02:57:07,421][google_genai.models][INFO] - AFC is enabled with max remote calls: 10.
+[2026-06-27 02:57:07,928][httpx][INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 404 Not Found"
+[2026-06-27 02:57:13,522][google_genai.models][INFO] - AFC is enabled with max remote calls: 10.
+[2026-06-27 02:57:14,617][httpx][INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 404 Not Found"
+[2026-06-27 02:57:25,481][google_genai.models][INFO] - AFC is enabled with max remote calls: 10.
+[2026-06-27 02:57:26,219][httpx][INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 404 Not Found"
+  2%|▏         | 1/50 [00:26<21:25, 26.24s/it]Error processing 0.png: RetryError[<Future at 0x7f97b2293340 state=finished raised ClientError>]
+[2026-06-27 02:57:26,227][google_genai.models][INFO] - AFC is enabled with max remote calls: 10.
+[2026-06-27 02:57:26,617][httpx][INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 404 Not Found"
+[2026-06-27 02:57:27,621][google_genai.models][INFO] - AFC is enabled with max remote calls: 10.
+[2026-06-27 02:57:28,070][httpx][INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 404 Not Found"
+[2026-06-27 02:57:29,634][google_genai.models][INFO] - AFC is enabled with max remote calls: 10.
+[2026-06-27 02:57:30,071][httpx][INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 404 Not Found"
+[2026-06-27 02:57:32,052][google_genai.models][INFO] - AFC is enabled with max remote calls: 10.
+[2026-06-27 02:57:32,471][httpx][INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 404 Not Found"
+[2026-06-27 02:57:35,833][google_genai.models][INFO] - AFC is enabled with max remote calls: 10.
+[2026-06-27 02:57:36,252][httpx][INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 404 Not Found"
+[2026-06-27 02:57:50,716][google_genai.models][INFO] - AFC is enabled with max remote calls: 10.
+[2026-06-27 02:57:51,342][httpx][INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 404 Not Found"
+  4%|▍         | 2/50 [00:51<20:27, 25.58s/it]Error processing 1.png: RetryError[<Future at 0x7f97b227f4c0 state=finished raised ClientError>]
+[2026-06-27 02:57:51,350][google_genai.models][INFO] - AFC is enabled with max remote calls: 10.
+[2026-06-27 02:57:51,884][httpx][INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 404 Not Found"
+[2026-06-27 02:57:52,889][google_genai.models][INFO] - AFC is enabled with max remote calls: 10.
+[2026-06-27 02:57:53,353][httpx][INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 404 Not Found"
+[2026-06-27 02:57:55,145][google_genai.models][INFO] - AFC is enabled with max remote calls: 10.
+[2026-06-27 02:57:55,643][httpx][INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 404 Not Found"
+[2026-06-27 02:57:57,478][google_genai.models][INFO] - AFC is enabled with max remote calls: 10.
+[2026-06-27 02:57:58,022][httpx][INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 404 Not Found"
+[2026-06-27 02:58:05,582][google_genai.models][INFO] - AFC is enabled with max remote calls: 10.
+[2026-06-27 02:58:06,410][httpx][INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 404 Not Found"
+[2026-06-27 02:58:10,374][google_genai.models][INFO] - AFC is enabled with max remote calls: 10.
+[2026-06-27 02:58:11,197][httpx][INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 404 Not Found"
+  6%|▌         | 3/50 [01:11<17:59, 22.97s/it]Error processing 10.png: RetryError[<Future at 0x7f97b227f6a0 state=finished raised ClientError>]
+[2026-06-27 02:58:11,203][google_genai.models][INFO] - AFC is enabled with max remote calls: 10.
+[2026-06-27 02:58:11,626][httpx][INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 404 Not Found"
+[2026-06-27 02:58:12,630][google_genai.models][INFO] - AFC is enabled with max remote calls: 10.
+[2026-06-27 02:58:13,072][httpx][INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 404 Not Found"
+[2026-06-27 02:58:14,163][google_genai.models][INFO] - AFC is enabled with max remote calls: 10.
+[2026-06-27 02:58:14,592][httpx][INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 404 Not Found"
+[2026-06-27 02:58:17,755][google_genai.models][INFO] - AFC is enabled with max remote calls: 10.
+[2026-06-27 02:58:18,093][httpx][INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 404 Not Found"
+[2026-06-27 02:58:22,361][google_genai.models][INFO] - AFC is enabled with max remote calls: 10.
+[2026-06-27 02:58:22,729][httpx][INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 404 Not Found"
+[2026-06-27 02:58:29,234][google_genai.models][INFO] - AFC is enabled with max remote calls: 10.
+[2026-06-27 02:58:29,794][httpx][INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 404 Not Found"
+  8%|▊         | 4/50 [01:29<16:17, 21.24s/it]Error processing 100.png: RetryError[<Future at 0x7f97b2168730 state=finished raised ClientError>]
+[2026-06-27 02:58:29,802][google_genai.models][INFO] - AFC is enabled with max remote calls: 10.
+[2026-06-27 02:58:30,305][httpx][INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 404 Not Found"
+[2026-06-27 02:58:31,311][google_genai.models][INFO] - AFC is enabled with max remote calls: 10.
+[2026-06-27 02:58:31,762][httpx][INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 404 Not Found"
+[2026-06-27 02:58:33,322][google_genai.models][INFO] - AFC is enabled with max remote calls: 10.
+[2026-06-27 02:58:33,748][httpx][INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 404 Not Found"
+[2026-06-27 02:58:35,818][google_genai.models][INFO] - AFC is enabled with max remote calls: 10.
+[2026-06-27 02:58:36,215][httpx][INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 404 Not Found"
+[2026-06-27 02:58:37,244][google_genai.models][INFO] - AFC is enabled with max remote calls: 10.
+[2026-06-27 02:58:37,687][httpx][INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 404 Not Found"
+[2026-06-27 02:58:50,359][google_genai.models][INFO] - AFC is enabled with max remote calls: 10.
+[2026-06-27 02:58:50,838][httpx][INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 404 Not Found"
+ 10%|█         | 5/50 [01:50<15:52, 21.17s/it]Error processing 101.png: RetryError[<Future at 0x7f97b227cd60 state=finished raised ClientError>]
+[2026-06-27 02:58:50,845][google_genai.models][INFO] - AFC is enabled with max remote calls: 10.
+[2026-06-27 02:58:51,251][httpx][INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 404 Not Found"
+[2026-06-27 02:58:52,256][google_genai.models][INFO] - AFC is enabled with max remote calls: 10.
+[2026-06-27 02:58:52,613][httpx][INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 404 Not Found"
+[2026-06-27 02:58:54,579][google_genai.models][INFO] - AFC is enabled with max remote calls: 10.
+[2026-06-27 02:58:55,159][httpx][INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 404 Not Found"
+[2026-06-27 02:58:58,694][google_genai.models][INFO] - AFC is enabled with max remote calls: 10.
+[2026-06-27 02:58:59,132][httpx][INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 404 Not Found"
+[2026-06-27 02:59:01,960][google_genai.models][INFO] - AFC is enabled with max remote calls: 10.
+[2026-06-27 02:59:02,545][httpx][INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 404 Not Found"
+[2026-06-27 02:59:16,341][google_genai.models][INFO] - AFC is enabled with max remote calls: 10.
+[2026-06-27 02:59:16,813][httpx][INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 404 Not Found"
+ 12%|█▏        | 6/50 [02:16<16:43, 22.80s/it]Error processing 102.png: RetryError[<Future at 0x7f97b2273460 state=finished raised ClientError>]
+[2026-06-27 02:59:16,821][google_genai.models][INFO] - AFC is enabled with max remote calls: 10.
+[2026-06-27 02:59:17,249][httpx][INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 404 Not Found"
+[2026-06-27 02:59:18,254][google_genai.models][INFO] - AFC is enabled with max remote calls: 10.
+[2026-06-27 02:59:18,943][httpx][INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 404 Not Found"
+[2026-06-27 02:59:20,508][google_genai.models][INFO] - AFC is enabled with max remote calls: 10.
+[2026-06-27 02:59:20,929][httpx][INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 404 Not Found"
+[2026-06-27 02:59:22,686][google_genai.models][INFO] - AFC is enabled with max remote calls: 10.
+[2026-06-27 02:59:23,073][httpx][INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 404 Not Found"
+[2026-06-27 02:59:30,251][google_genai.models][INFO] - AFC is enabled with max remote calls: 10.
+[2026-06-27 02:59:30,919][httpx][INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 404 Not Found"
+[2026-06-27 02:59:34,633][google_genai.models][INFO] - AFC is enabled with max remote calls: 10.
+[2026-06-27 02:59:35,290][httpx][INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 404 Not Found"
+ 14%|█▍        | 7/50 [02:35<15:19, 21.39s/it]Error processing 103.png: RetryError[<Future at 0x7f97b216b340 state=finished raised ClientError>]
+[2026-06-27 02:59:35,297][google_genai.models][INFO] - AFC is enabled with max remote calls: 10.
+[2026-06-27 02:59:35,710][httpx][INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 404 Not Found"
+[2026-06-27 02:59:36,715][google_genai.models][INFO] - AFC is enabled with max remote calls: 10.
+[2026-06-27 02:59:37,166][httpx][INFO] - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent "HTTP/1.1 404 Not Found"

@@ -1,0 +1,221 @@
+# llava15
+
+FOA
+
+wandb: average_similarity_score 0.642
+wandb: final_success_rate 0.84
+
+attention_only
+wandb: average_similarity_score 0.624
+wandb: final_success_rate 0.78
+
+patchscore_only
+wandb: average_similarity_score 0.62
+wandb:       final_success_rate 0.76
+
+ps_lowattn
+wandb: average_similarity_score 0.606
+wandb:       final_success_rate 0.74
+
+random
+wandb: average_similarity_score 0.614
+wandb:       final_success_rate 0.76
+
+attn_lowps（49 pair）
+wandb: average_similarity_score 0.62857
+wandb:       final_success_rate 0.83673
+
+hybrid
+wandb: average_similarity_score 0.612
+wandb:       final_success_rate 0.74
+
+
+
+
+
+
+# llava16
+
+FOA
+
+wandb: average_similarity_score 0.618
+wandb:       final_success_rate 0.98
+
+attention_only
+wandb: average_similarity_score 0.57
+wandb:       final_success_rate 0.88
+
+patchscore_only
+wandb: average_similarity_score 0.568
+wandb:       final_success_rate 0.88
+
+ps_lowattn
+wandb: average_similarity_score 0.598
+wandb:       final_success_rate 0.96
+
+random
+wandb: average_similarity_score 0.582
+wandb:       final_success_rate 0.9
+
+attn_lowps（49 pair）
+wandb: average_similarity_score 0.57551
+wandb:       final_success_rate 0.89796
+
+hybrid
+wandb: average_similarity_score 0.58
+wandb:       final_success_rate 0.92
+
+
+
+
+
+# gemma34b
+
+FOA
+
+wandb: average_similarity_score 0.927
+wandb: final_success_rate 0.96
+
+attention_only
+wandb: average_similarity_score 0.966
+wandb: final_success_rate 1
+
+patchscore_only
+wandb: average_similarity_score 0.963
+wandb:       final_success_rate 1
+
+ps_lowattn
+wandb: average_similarity_score 0.966
+wandb:       final_success_rate 1
+
+random
+wandb: average_similarity_score 0.962
+wandb:       final_success_rate 1
+
+attn_lowps（49 pair）
+wandb: average_similarity_score 0.96633
+wandb:       final_success_rate 1
+
+hybrid
+wandb: average_similarity_score 0.966
+wandb:       final_success_rate 1
+
+
+
+
+
+
+
+
+# gemma312b
+
+FOA
+
+wandb: average_similarity_score 0.64
+wandb: final_success_rate 0.76
+
+attention_only
+wandb: average_similarity_score 0.566
+wandb: final_success_rate 0.64
+
+patchscore_only
+wandb: average_similarity_score 0.59
+wandb:       final_success_rate 0.66
+
+ps_lowattn
+wandb: average_similarity_score 0.592
+wandb:       final_success_rate 0.7
+
+random
+wandb: average_similarity_score 0.511
+wandb:       final_success_rate 0.54
+
+attn_lowps（49 pair）
+wandb: average_similarity_score 0.54592
+wandb:       final_success_rate 0.61124
+
+hybrid
+wandb: average_similarity_score 0.59
+wandb:       final_success_rate 0.7
+
+
+
+
+
+
+
+# qwen25v13b
+
+FOA
+
+wandb: average_similarity_score 0.461
+wandb: final_success_rate 0.6
+
+attention_only
+wandb: average_similarity_score 0.365
+wandb: final_success_rate 0.5
+
+patchscore_only
+wandb: average_similarity_score 0.416
+wandb:       final_success_rate 0.56
+
+ps_lowattn
+wandb: average_similarity_score 0.355
+wandb:       final_success_rate 0.46
+
+random
+wandb: average_similarity_score 0.353
+wandb:       final_success_rate 0.44
+
+attn_lowps（49 pair）
+wandb: average_similarity_score 0.40102
+wandb:       final_success_rate 0.5102
+
+hybrid
+wandb: average_similarity_score 0.434
+wandb:       final_success_rate 0.6
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# qwen25v17b
+
+FOA
+
+wandb: average_similarity_score 0.521
+wandb: final_success_rate 0.62
+
+attention_only
+wandb: average_similarity_score 0.478
+wandb: final_success_rate 0.58
+
+patchscore_only
+wandb: average_similarity_score 0.445
+wandb:       final_success_rate 0.52
+
+ps_lowattn
+wandb: average_similarity_score 0.454
+wandb:       final_success_rate 0.52
+
+random
+wandb: average_similarity_score 0.477
+wandb:       final_success_rate 0.6
+
+attn_lowps（49 pair）
+wandb: average_similarity_score 0.45306
+wandb:       final_success_rate 0.55102
+
+hybrid
+wandb: average_similarity_score 0.486
+wandb:       final_success_rate 0.62

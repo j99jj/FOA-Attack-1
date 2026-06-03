@@ -1,0 +1,172 @@
+==== 2026-06-27T02:51:43Z start llava-1.6-7b outputs/runs/2026-06-27_foa_sh_phaseB_mvp50_s300_3sur_FOA-SH-Hybrid_50_evalmerge provider=local_llava device=cuda:2 ====
+sys:1: UserWarning: 
+'ensemble_3models' is validated against ConfigStore schema with the same name.
+This behavior is deprecated in Hydra 1.1 and will be removed in Hydra 1.2.
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/automatic_schema_matching for migration instructions.
+/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/main.py:94: UserWarning: 
+'ensemble_3models' is validated against ConfigStore schema with the same name.
+This behavior is deprecated in Hydra 1.1 and will be removed in Hydra 1.2.
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/automatic_schema_matching for migration instructions.
+  _run_hydra(
+wandb: Tracking run with wandb version 0.25.1
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in /home/gpuadmin/dby/FOA-Attack-1/wandb/offline-run-20260627_025151-p87x4wap
+wandb: Detected [anthropic, google.genai, mcp, openai] in use.
+wandb: Use W&B Weave for improved LLM call tracing. Install Weave with `pip install weave` then add `import weave` to the top of your script.
+wandb: For more information, check out the docs at: https://weave-docs.wandb.ai/
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+`torch_dtype` is deprecated! Use `dtype` instead!
+You are using a model of type llava_next to instantiate a model of type llava. This is not supported for all configurations of models and can yield errors.
+{'data': {'batch_size': 1, 'num_samples': 100, 'skip_samples': 0, 'cle_data_path': 'resources/images/bigscale', 'tgt_data_path': 'resources/images/target_images', 'output': './foa_attack_output'}, 'optim': {'alpha': 1.0, 'epsilon': 16, 'steps': 300}, 'model': {'input_res': 224, 'use_source_crop': True, 'use_target_crop': True, 'crop_scale': [0.5, 0.9], 'ensemble': True, 'cluster_number': 5, 'device': 'cuda:2', 'backbone': ['B16', 'B32', 'Laion']}, 'wandb': {'entity': '???', 'project': 'local_adversarial_attack'}, 'blackbox': {'model_name': '/home/gpuadmin/models--llava-hf--llava-v1.6-vicuna-7b-hf/snapshots/c916e6cdcd760b4cecd1dd4907f84ac649f93b23', 'provider': 'local_llava', 'vision_model': '/home/gpuadmin/models--llava-hf--llava-v1.6-vicuna-7b-hf/snapshots/c916e6cdcd760b4cecd1dd4907f84ac649f93b23', 'text_model': '/home/gpuadmin/models--llava-hf--llava-v1.6-vicuna-7b-hf/snapshots/c916e6cdcd760b4cecd1dd4907f84ac649f93b23', 'base_url': '', 'run_dir': 'outputs/runs/2026-06-27_foa_sh_phaseB_mvp50_s300_3sur_FOA-SH-Hybrid_50_evalmerge', 'batch_size': 1, 'timeout': 30, 'enable_eval': False}, 'fas2h': {'rho': 0.3333333333, 'topk_ratio': 0.2, 'alpha': 0.3333333333, 'beta': 0.3333333333, 'gamma': 0.3333333333, 'lambda_path': 0.5, 'tau': 0.07, 'eta_attn': 0.3333333333, 'eta_cls': 0.3333333333, 'eta_rollout': 0.3333333333, 'route_terms': ['attn', 'cls_coupling', 'rollout'], 'lambda_route': 0.3, 'lambda_anchor': 0.0, 'lambda_foa': 1.0, 'lambda_fa_s2h': 1.0, 'use_anchor': False, 'shallow_layers': None, 'rollout_row_normalize': True, 'rollout_add_residual': True, 'target_evidence_mode': 'strict_rollout_semantic_mix', 'log_full_curve': True}, 'foash': {'carrier_type': 'hybrid', 'topk_ratio': 0.2, 'lambda_sh': 0.05, 'lambda_route': 0.01, 'mu': 0.5, 'tau': 0.07, 'use_dynamic_surrogate_weights': False}, 'logging': {'log_full_loss_curve': True, 'log_step_metrics': True}, 'output': {'result_json_name': 'attack_results.json', 'summary_json_name': 'attack_summary.json', 'save_adv_images': True, 'run_root': './outputs/runs', 'run_name': '', 'phase': 'attack', 'save_step_jsonl': True, 'save_diagnostics': True}, 'attack': 'fgsm', 'attack_mode': 'foa', 'seed': 2023}
+Using run directory: /home/gpuadmin/dby/FOA-Attack-1/outputs/runs/2026-06-27_foa_sh_phaseB_mvp50_s300_3sur_FOA-SH-Hybrid_50_evalmerge
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 47.00it/s]
+Processing images...
+  0%|          | 0/50 [00:00<?, ?it/s]  2%|▏         | 1/50 [00:00<00:08,  6.07it/s] 10%|█         | 5/50 [00:00<00:02, 19.26it/s] 18%|█▊        | 9/50 [00:00<00:01, 24.17it/s] 26%|██▌       | 13/50 [00:00<00:01, 27.32it/s] 32%|███▏      | 16/50 [00:00<00:01, 27.85it/s] 40%|████      | 20/50 [00:00<00:01, 29.49it/s] 46%|████▌     | 23/50 [00:00<00:00, 29.61it/s] 52%|█████▏    | 26/50 [00:00<00:00, 29.65it/s] 58%|█████▊    | 29/50 [00:01<00:00, 29.54it/s] 66%|██████▌   | 33/50 [00:01<00:00, 30.25it/s] 74%|███████▍  | 37/50 [00:01<00:00, 30.25it/s] 82%|████████▏ | 41/50 [00:01<00:00, 30.64it/s] 90%|█████████ | 45/50 [00:01<00:00, 32.20it/s] 98%|█████████▊| 49/50 [00:01<00:00, 31.26it/s]100%|██████████| 50/50 [00:01<00:00, 28.62it/s]
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync /home/gpuadmin/dby/FOA-Attack-1/wandb/offline-run-20260627_025151-p87x4wap
+wandb: Find logs at: ./wandb/offline-run-20260627_025151-p87x4wap/logs
+Error processing 0.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 1.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 10.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 100.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 101.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 102.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 103.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 104.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 105.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 106.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 107.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 108.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 109.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 11.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 110.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 111.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 112.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 113.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 114.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 115.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 116.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 117.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 118.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 119.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 12.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 120.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 121.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 122.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 123.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 124.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 125.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 126.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 127.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 128.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 129.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 13.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 130.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 131.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 132.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 133.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 134.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 135.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 136.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 137.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 138.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 139.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 14.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 140.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 141.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Error processing 142.png: CLIPVisionModel.forward() got an unexpected keyword argument 'image_sizes'
+Descriptions saved to /home/gpuadmin/dby/FOA-Attack-1/outputs/runs/2026-06-27_foa_sh_phaseB_mvp50_s300_3sur_FOA-SH-Hybrid_50_evalmerge/diagnostics
+sys:1: UserWarning: 
+'ensemble_3models' is validated against ConfigStore schema with the same name.
+This behavior is deprecated in Hydra 1.1 and will be removed in Hydra 1.2.
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/automatic_schema_matching for migration instructions.
+/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/main.py:94: UserWarning: 
+'ensemble_3models' is validated against ConfigStore schema with the same name.
+This behavior is deprecated in Hydra 1.1 and will be removed in Hydra 1.2.
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/automatic_schema_matching for migration instructions.
+  _run_hydra(
+wandb: Tracking run with wandb version 0.25.1
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in /home/gpuadmin/dby/FOA-Attack-1/wandb/offline-run-20260627_025207-agf265su
+wandb: Detected [anthropic, google.genai, mcp, openai] in use.
+wandb: Use W&B Weave for improved LLM call tracing. Install Weave with `pip install weave` then add `import weave` to the top of your script.
+wandb: For more information, check out the docs at: https://weave-docs.wandb.ai/
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+`torch_dtype` is deprecated! Use `dtype` instead!
+You are using a model of type llava_next to instantiate a model of type llava. This is not supported for all configurations of models and can yield errors.
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 37.09it/s]
+Using run directory: /home/gpuadmin/dby/FOA-Attack-1/outputs/runs/2026-06-27_foa_sh_phaseB_mvp50_s300_3sur_FOA-SH-Hybrid_50_evalmerge
+Computing similarity scores...
+0it [00:00, ?it/s]0it [00:00, ?it/s]
+wandb: 
+wandb: Run history:
+wandb: average_similarity_score ▁
+wandb:       final_success_rate ▁
+wandb:          total_evaluated ▁
+wandb: 
+wandb: Run summary:
+wandb: average_similarity_score 0
+wandb:       final_success_rate 0
+wandb:          total_evaluated 0
+wandb: 
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync /home/gpuadmin/dby/FOA-Attack-1/wandb/offline-run-20260627_025207-agf265su
+wandb: Find logs at: ./wandb/offline-run-20260627_025207-agf265su/logs
+
+Evaluation complete:
+Success rate: 0.00% (0/0)
+Average similarity score: 0.0000
+Results saved to: /home/gpuadmin/dby/FOA-Attack-1/outputs/runs/2026-06-27_foa_sh_phaseB_mvp50_s300_3sur_FOA-SH-Hybrid_50_evalmerge/diagnostics/scores__home_gpuadmin_models--llava-hf--llava-v1_6-vicuna-7b-hf_snapshots_c916e6cdcd760b4cecd1dd4907f84ac649f93b23.txt
+sys:1: UserWarning: 
+'ensemble_3models' is validated against ConfigStore schema with the same name.
+This behavior is deprecated in Hydra 1.1 and will be removed in Hydra 1.2.
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/automatic_schema_matching for migration instructions.
+/home/gpuadmin/anaconda3/envs/foa_fresh/lib/python3.10/site-packages/hydra/main.py:94: UserWarning: 
+'ensemble_3models' is validated against ConfigStore schema with the same name.
+This behavior is deprecated in Hydra 1.1 and will be removed in Hydra 1.2.
+See https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/automatic_schema_matching for migration instructions.
+  _run_hydra(
+wandb: Tracking run with wandb version 0.25.1
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in /home/gpuadmin/dby/FOA-Attack-1/wandb/offline-run-20260627_025221-vu8psxef
+wandb: Detected [openai] in use.
+wandb: Use W&B Weave for improved LLM call tracing. Install Weave with `pip install weave` then add `import weave` to the top of your script.
+wandb: For more information, check out the docs at: https://weave-docs.wandb.ai/
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+`torch_dtype` is deprecated! Use `dtype` instead!
+You are using a model of type llava_next to instantiate a model of type llava. This is not supported for all configurations of models and can yield errors.
+Using run directory: /home/gpuadmin/dby/FOA-Attack-1/outputs/runs/2026-06-27_foa_sh_phaseB_mvp50_s300_3sur_FOA-SH-Hybrid_50_evalmerge
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 43.07it/s]
+  0%|          | 0/100 [00:00<?, ?it/s]100%|██████████| 100/100 [00:00<00:00, 921825.05it/s]
+wandb: 
+wandb: Run history:
+wandb: average_matching_rate ▁
+wandb:       success_rate_t0 ▁
+wandb:     success_rate_t100 ▁
+wandb:      success_rate_t25 ▁
+wandb:      success_rate_t50 ▁
+wandb:       total_evaluated ▁
+wandb: 
+wandb: Run summary:
+wandb: average_matching_rate 0
+wandb:       success_rate_t0 0
+wandb:     success_rate_t100 0
+wandb:      success_rate_t25 0
+wandb:      success_rate_t50 0
+wandb:       total_evaluated 0
+wandb: 
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync /home/gpuadmin/dby/FOA-Attack-1/wandb/offline-run-20260627_025221-vu8psxef
+wandb: Find logs at: ./wandb/offline-run-20260627_025221-vu8psxef/logs
+
+Evaluation Results:
+Average matching rate: 0.00%
+
+Success Rates:
+Threshold 0.001: 0.00% (0/0)
+Threshold 0.250: 0.00% (0/0)
+Threshold 0.500: 0.00% (0/0)
+Threshold 1.000: 0.00% (0/0)
+
+Results saved to: /home/gpuadmin/dby/FOA-Attack-1/outputs/runs/2026-06-27_foa_sh_phaseB_mvp50_s300_3sur_FOA-SH-Hybrid_50_evalmerge/diagnostics/keyword_matching__home_gpuadmin_models--llava-hf--llava-v1_6-vicuna-7b-hf_snapshots_c916e6cdcd760b4cecd1dd4907f84ac649f93b23.json
+==== 2026-06-27T02:52:27Z done llava-1.6-7b outputs/runs/2026-06-27_foa_sh_phaseB_mvp50_s300_3sur_FOA-SH-Hybrid_50_evalmerge ====
